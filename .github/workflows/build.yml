@@ -15,14 +15,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.7
-      - name: Build (до 3 попыток)
+      - name: Make gradlew executable and build APK
         run: |
-          for i in 1 2 3; do
-            gradle :app:assembleDebug --console=plain && exit 0
-            echo "Попытка $i не удалась, ждём 45 секунд"
-            sleep 45
-          done
-          exit 1
+          chmod +x ./gradlew
+          ./gradlew :app:assembleDebug --stacktrace --console=plain
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
