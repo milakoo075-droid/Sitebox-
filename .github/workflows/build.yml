@@ -14,7 +14,7 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.7
+          run: gradle :app:assembleDebug --stacktrace --console=plain
       - name: Make gradlew executable and build APK
         run: |
           chmod +x ./gradlew
