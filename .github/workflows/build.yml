@@ -14,11 +14,23 @@ jobs:
           java-version: 17
       - uses: gradle/actions/setup-gradle@v4
         with:
-          run: gradle :app:assembleDebug --stacktrace --console=plain
-      - name: Make gradlew executable and build APK
+          gradle-version: 8.7
+      - name: Поставить иконку на своё место
         run: |
-          chmod +x ./gradlew
-          ./gradlew :app:assembleDebug --stacktrace --console=plain
+          src=$(find . -iname 'ic_launcher_art.png' | head -n 1)
+          if [ -z "$src" ]; then echo "Файл ic_launcher_art.png не найден в репозитории"; exit 1; fi
+          cp "$src" /tmp/ic_launcher_art.png
+          rm -rf app/src/main/res/Drawable
+          mkdir -p app/src/main/res/drawable
+          cp /tmp/ic_launcher_art.png app/src/main/res/drawable/ic_launcher_art.png
+      - name: Build (до 3 попыток)
+        run: |
+          for i in 1 2 3; do
+            gradle :app:assembleDebug --console=plain && exit 0
+            echo "Попытка $i не удалась, ждём 45 секунд"
+            sleep 45
+          done
+          exit 1
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
