@@ -446,5 +446,5 @@ fun BrowserScreen(site: Site, notes: NotesState, onClose: () -> Unit) {
                         CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                         webViewClient = object : WebViewClient() {
                             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
-                                val u = request.url
-                                if (u.s
+                                val link = request.url.toString()
+                         
