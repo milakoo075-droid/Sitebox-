@@ -23,6 +23,7 @@ jobs:
           rm -rf app/src/main/res/Drawable
           mkdir -p app/src/main/res/drawable
           cp /tmp/ic_launcher_art.png app/src/main/res/drawable/ic_launcher_art.png
+          find app/src/main/res -type f ! -name '*.png' ! -name '*.xml' -print -delete
       - name: Build (до 3 попыток)
         run: |
           for i in 1 2 3; do
